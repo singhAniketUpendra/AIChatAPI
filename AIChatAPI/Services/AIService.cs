@@ -8,10 +8,13 @@ namespace AIChatAPI.Services;
 public class AIService : IAIService
 {
     private readonly IChatClient _chatClient;
+    private readonly string _systemPrompt;
 
-    public AIService(IChatClient chatClient)
+    public AIService(IChatClient chatClient, IConfiguration configuration)
     {
         _chatClient = chatClient;
+        _systemPrompt = configuration["AISettings:SystemPrompt"]
+           ?? "You are a helpful History teacher.";
     }
 
     public async Task<AIChatAPI.Models.ChatResponse> GetResponseAsync(
@@ -20,9 +23,8 @@ public class AIService : IAIService
     {
         var chatMessages = new List<ChatMessage>
         {
-            new ChatMessage(
-                ChatRole.User,
-                request.Message)
+             new ChatMessage(ChatRole.System, _systemPrompt),
+             new ChatMessage(ChatRole.User, request.Message)
         };
 
         var response = await _chatClient.GetResponseAsync(
