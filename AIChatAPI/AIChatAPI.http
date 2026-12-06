@@ -1,0 +1,6 @@
+@AIChatAPI_HostAddress = http://localhost:5005
+
+GET {{AIChatAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
